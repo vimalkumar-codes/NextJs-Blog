@@ -1,6 +1,6 @@
 import React, { ReactNode } from "react";
 
-import Navbar from "@/components/ui/navigation/navbar";
+import Navbar from "@/components/navigation/navbar";
 
 const RootLayout = ({ children }: { children: ReactNode }) => {
   return (
