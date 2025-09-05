@@ -45,7 +45,7 @@ const MobileNavigation = () => {
 
         <div className="no-scrollbar flex  flex-col justify-between overflow-y-auto px-4 gap-6">
           <SheetClose asChild>
-            <section className="flex flex-col gap-6 py-6">
+            <section className="flex flex-col gap-3 py-6">
               <NavLinks isMobileNav />
             </section>
           </SheetClose>
