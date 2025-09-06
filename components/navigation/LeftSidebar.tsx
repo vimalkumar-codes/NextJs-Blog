@@ -22,7 +22,7 @@ const LeftSidebar = () => {
               alt="Account"
               width={20}
               height={20}
-              className="invert-colors"
+              className="invert-colors lg:hidden"
             />
             <span className="primary-text-gradient max-lg:hidden">Log In</span>
           </Link>
