@@ -1,17 +1,14 @@
 import { model, models, Schema, Types } from "mongoose";
 
 export interface IAnswer {
-  title: string;
+  author: Types.ObjectId;
+  question: Types.ObjectId;
   content: string;
-  tags: Types.ObjectId[];
-  views: number;
   upvotes: number;
   downvotes: number;
-  answers: number;
-  author: Types.ObjectId;
 }
 
-const AnswerSchema = new Schema(
+const AnswerSchema = new Schema<IAnswer>(
   {
     author: { type: Schema.Types.ObjectId, ref: "User", required: true },
     question: { type: Schema.Types.ObjectId, ref: "Question", required: true },

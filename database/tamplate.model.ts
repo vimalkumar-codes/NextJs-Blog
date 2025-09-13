@@ -2,7 +2,7 @@ import { model, models, Schema } from "mongoose";
 
 export interface IModel {}
 
-const ModelSchema = new Schema(
+const ModelSchema = new Schema<IModel>(
   {},
   {
     timestamps: true,

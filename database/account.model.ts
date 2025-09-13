@@ -9,7 +9,7 @@ export interface IAccount {
   providerAccountId: string;
 }
 
-const AccountSchema = new Schema(
+const AccountSchema = new Schema<IAccount>(
   {
     userId: {
       type: Schema.Types.ObjectId,
