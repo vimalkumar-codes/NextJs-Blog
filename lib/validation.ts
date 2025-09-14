@@ -15,10 +15,10 @@ export const SignInSchema = z.object({
 export const SignUpSchema = z.object({
   username: z
     .string()
-    .min(3, { message: "Username must be at least 3 characters long." })
-    .max(30, { message: "Username cannot exceed 30 characters." })
+    .min(3, { message: "username must be at least 3 characters long." })
+    .max(30, { message: "username cannot exceed 30 characters." })
     .regex(/^[a-zA-Z0-9_]+$/, {
-      message: "Username can only contain letters, numbers, and underscores.",
+      message: "username can only contain letters, numbers, and underscores.",
     }),
 
   name: z
@@ -67,4 +67,20 @@ export const AskQuestionSchema = z.object({
     )
     .min(1, { message: "At least ne tag is required" })
     .max(3, { message: "Cannot add more than 3 tags." }),
+});
+
+export const UserSchema = z.object({
+  name: z.string().min(1, { message: "Name is required." }),
+  username: z
+    .string()
+    .min(3, { message: "username must be at least 3 characters long." }),
+  email: z.string().email({ message: "Please provide a valid email address." }),
+  bio: z.string().optional(),
+  image: z.string().url({ message: "Please provide a valid URL." }).optional(),
+  location: z.string().optional(),
+  portfolio: z
+    .string()
+    .url({ message: "Please provide a valid URL." })
+    .optional(),
+  reputation: z.number().optional(),
 });

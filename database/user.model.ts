@@ -2,7 +2,7 @@ import { model, models, Schema } from "mongoose";
 
 export interface IUser {
   name: string;
-  userName: string;
+  username: string;
   email: string;
   bio?: string;
   image: string;
@@ -17,7 +17,7 @@ const UserSchema = new Schema<IUser>(
       type: String,
       required: true,
     },
-    userName: {
+    username: {
       type: String,
       required: true,
     },
@@ -31,7 +31,6 @@ const UserSchema = new Schema<IUser>(
     },
     image: {
       type: String,
-      required: true,
     },
     location: {
       type: String,
@@ -47,6 +46,6 @@ const UserSchema = new Schema<IUser>(
   { timestamps: true }
 );
 
-const User = models?.user || model<IUser>("User", UserSchema);
+const User = models?.User || model<IUser>("User", UserSchema);
 
 export default User;
