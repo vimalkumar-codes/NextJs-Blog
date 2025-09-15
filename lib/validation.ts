@@ -70,17 +70,12 @@ export const AskQuestionSchema = z.object({
 });
 
 export const UserSchema = z.object({
-  name: z.string().min(1, { message: "Name is required." }),
-  username: z
-    .string()
-    .min(3, { message: "username must be at least 3 characters long." }),
-  email: z.string().email({ message: "Please provide a valid email address." }),
+  name: z.string().min(1, "Name is required"),
+  username: z.string().min(3, "Username must be at least 3 characters"),
+  email: z.string().email("Invalid email address"),
   bio: z.string().optional(),
-  image: z.string().url({ message: "Please provide a valid URL." }).optional(),
+  image: z.string().url("Invalid image URL").optional(),
   location: z.string().optional(),
-  portfolio: z
-    .string()
-    .url({ message: "Please provide a valid URL." })
-    .optional(),
+  portfolio: z.string().url("Invalid portfolio URL").optional(),
   reputation: z.number().optional(),
 });
