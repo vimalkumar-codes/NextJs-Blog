@@ -15,10 +15,10 @@ export const SignInSchema = z.object({
 export const SignUpSchema = z.object({
   username: z
     .string()
-    .min(3, { message: "username must be at least 3 characters long." })
-    .max(30, { message: "username cannot exceed 30 characters." })
+    .min(3, { message: "Username must be at least 3 characters long." })
+    .max(30, { message: "Username cannot exceed 30 characters." })
     .regex(/^[a-zA-Z0-9_]+$/, {
-      message: "username can only contain letters, numbers, and underscores.",
+      message: "Username can only contain letters, numbers, and underscores.",
     }),
 
   name: z
